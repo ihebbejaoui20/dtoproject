@@ -6,6 +6,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.tpprojet.Entities.Projet;
+import tn.esprit.tpprojet.Entities.ProjetDTO;
 import tn.esprit.tpprojet.Services.IProjetServices;
 
 import java.util.List;
@@ -30,8 +31,8 @@ public class ProjetRestController {
     }
 
     @GetMapping("/GetProjetsByID/{idP}")
-    Projet getProjetByID (@PathVariable("idP") long IdProjet){
-        return projetService.afficherProjetselonId(IdProjet);
+    ProjetDTO getProjetByID (@PathVariable("idP") long IdProjet){
+        return projetService.afficherProjetDto(IdProjet);
     }
 
     @PutMapping("/updateProjet")

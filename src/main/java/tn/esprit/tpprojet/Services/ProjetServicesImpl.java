@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import tn.esprit.tpprojet.Entities.Projet;
+import tn.esprit.tpprojet.Entities.ProjetDTO;
 import tn.esprit.tpprojet.Repositories.ProjetRepository;
 
 import java.util.List;
@@ -14,6 +15,8 @@ import java.util.List;
 public class ProjetServicesImpl implements IProjetServices {
     @Autowired
     private  ProjetRepository projetRepository;
+    @Autowired
+    private ProjectMapper projectMapper;
 
 
     @Override
@@ -27,8 +30,14 @@ public class ProjetServicesImpl implements IProjetServices {
     }
 
     @Override
-    public Projet afficherProjetselonId(Long IdProjet) {
-        return projetRepository.findById(IdProjet).get();
+    public Projet afficherProjetselonId(Long idProjet) {
+        return projetRepository.findById(idProjet).get();
+    }
+
+    @Override
+    public ProjetDTO afficherProjetDto(long IdProjet) {
+        Projet projet= projetRepository.findById(IdProjet).get();
+        return projectMapper.projetDTO(projet);
     }
 
     @Override

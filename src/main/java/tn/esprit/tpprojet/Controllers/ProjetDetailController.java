@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.tpprojet.Entities.ProjetDetail;
+import tn.esprit.tpprojet.Entities.ProjetDetailDTO;
 import tn.esprit.tpprojet.Services.IProjetDetailServices;
 
 import java.util.List;
@@ -28,8 +29,8 @@ public class ProjetDetailController {
 
     // 🔍 Récupérer un projet detail par son ID
     @GetMapping("/getProjetDetailById/{id}")
-    public ProjetDetail getProjetDetailById(@PathVariable("id") Long idProjetDetail) {
-        return projetDetailServices.afficherProjetDetailSelonId(idProjetDetail);
+    public ProjetDetailDTO getProjetDetailById(@PathVariable("id") Long idProjetDetail) {
+        return projetDetailServices.getProjetDetailDTO(idProjetDetail);
     }
 
     // ✏️ Modifier un projet detail
