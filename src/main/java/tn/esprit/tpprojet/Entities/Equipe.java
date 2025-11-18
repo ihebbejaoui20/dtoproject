@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -25,7 +26,7 @@ public class Equipe {
     @ManyToOne(cascade = CascadeType.ALL)
     Entreprise entreprise;
     @ManyToMany(cascade = CascadeType.ALL)//le cascade tjrd avec le pere
-    Set<Projet> projets  ;
+    Set<Projet> projets =new HashSet<>() ;
 
     public long getId() {
         return id;

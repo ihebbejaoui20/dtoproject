@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.*;
 import lombok.experimental.FieldDefaults;
 
+import java.util.HashSet;
 import java.util.Set;
 
 @Entity
@@ -26,5 +27,5 @@ public class Projet {
     @OneToOne(cascade = CascadeType.ALL)
       ProjetDetail projetDetail;
     @ManyToMany(mappedBy = "projets")
-    Set<Equipe> equipes;
+    Set<Equipe> equipes=new HashSet<>();
 }

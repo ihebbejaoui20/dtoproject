@@ -27,7 +27,7 @@ public class ProjetDetailController {
         return projetDetailServices.afficherListeProjetDetails();
     }
 
-    // 🔍 Récupérer un projet detail par son ID
+    // 🔍 Récupérer un projet detail par son ID dto
     @GetMapping("/getProjetDetailById/{id}")
     public ProjetDetailDTO getProjetDetailById(@PathVariable("id") Long idProjetDetail) {
         return projetDetailServices.getProjetDetailDTO(idProjetDetail);

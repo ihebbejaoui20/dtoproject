@@ -6,14 +6,10 @@ import lombok.experimental.FieldDefaults;
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@FieldDefaults(level = AccessLevel.PRIVATE)
 public class ProjetDetailDTO {
     String description;
     String technology;
-    @FieldDefaults(level = AccessLevel.PRIVATE)
-    public class ProjetDTO {
-        String description;
-        String technology;
-    }
 
     public String getDescription() {
         return description;
