@@ -1,6 +1,8 @@
 package tn.esprit.tpfoyer.Services;
 
 import tn.esprit.tpfoyer.Entities.Bloc;
+import tn.esprit.tpfoyer.Entities.BlocDTO;
+
 import java.util.List;
 
 public interface BlocServices {
@@ -10,4 +12,7 @@ public interface BlocServices {
     Bloc afficherBlocSelonId(Long idBloc);
     Bloc modifierBloc(Bloc bloc);
     void supprimerBloc(Long idBloc);
+
+    BlocDTO getBlocDTO(Long idBloc);
+
 }

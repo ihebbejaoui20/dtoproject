@@ -18,7 +18,6 @@ import java.util.Set;
 public class Bloc {
     @Id
     @GeneratedValue(strategy= GenerationType.IDENTITY)
-
     long idBloc;
     String nomBloc;
     long capaciteBloc;

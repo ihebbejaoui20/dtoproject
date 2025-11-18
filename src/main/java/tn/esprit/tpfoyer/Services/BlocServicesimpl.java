@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import tn.esprit.tpfoyer.Entities.Bloc;
+import tn.esprit.tpfoyer.Entities.BlocDTO;
 import tn.esprit.tpfoyer.Repositories.BlocRepository;
 import tn.esprit.tpfoyer.Services.BlocServices;
 
@@ -38,5 +39,17 @@ public class BlocServicesimpl implements BlocServices {
     @Override
     public void supprimerBloc(Long idBloc) {
         blocRepository.deleteById(idBloc);
+    }
+
+    @Override
+    public BlocDTO getBlocDTO(Long idBloc) {
+        Bloc bloc = blocRepository.findById(idBloc).get();
+return blocDTO(bloc);
+    }
+    private BlocDTO blocDTO( Bloc bloc) {
+         BlocDTO blocDTO = new BlocDTO();
+        blocDTO.setNomBloc(bloc.getNomBloc());
+        blocDTO.setCapaciteBloc(bloc.getCapaciteBloc());
+        return blocDTO;
     }
 }

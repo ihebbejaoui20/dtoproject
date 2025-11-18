@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import tn.esprit.tpfoyer.Entities.Etudiant;
+import tn.esprit.tpfoyer.Entities.EtudiantDTO;
 import tn.esprit.tpfoyer.Repositories.EtudiantRepository;
 
 import java.util.List;
@@ -11,9 +12,10 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class EtudiantServicesimpl implements EtudiantServices {
-@Autowired
+    @Autowired
     private  EtudiantRepository etudiantRepository;
-
+    @Autowired
+   private EtudiantMappper etudiantMappper;
     @Override
     public Etudiant ajouterEtudiant(Etudiant etudiant) {
         return etudiantRepository.save(etudiant);
@@ -37,5 +39,11 @@ public class EtudiantServicesimpl implements EtudiantServices {
     @Override
     public void supprimerEtudiant(Long id) {
         etudiantRepository.deleteById(id);
+    }
+
+    @Override
+    public EtudiantDTO afficherEtudiantDto(long id) {
+        Etudiant etudiant=etudiantRepository.findById(id).get();
+    return etudiantMappper.etudiantdto(etudiant);
     }
 }

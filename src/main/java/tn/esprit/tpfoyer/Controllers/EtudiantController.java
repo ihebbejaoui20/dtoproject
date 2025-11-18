@@ -1,9 +1,11 @@
 package tn.esprit.tpfoyer.Controllers;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.tpfoyer.Entities.Etudiant;
+import tn.esprit.tpfoyer.Entities.EtudiantDTO;
 import tn.esprit.tpfoyer.Services.EtudiantServices;
 import tn.esprit.tpfoyer.Services.EtudiantServices;
 
@@ -12,6 +14,8 @@ import java.util.List;
 @RestController
 @RequestMapping("/etudiants")
 @RequiredArgsConstructor
+@Tag(name="gestion etudiant")
+
 public class EtudiantController {
 @Autowired
     private  EtudiantServices etudiantService;
@@ -27,8 +31,8 @@ public class EtudiantController {
     }
 
     @GetMapping("/{id}")
-    public Etudiant afficherEtudiantParId(@PathVariable Long id) {
-        return etudiantService.afficherEtudiantParId(id);
+    public EtudiantDTO afficherEtudiantParId(@PathVariable Long id) {
+        return etudiantService.afficherEtudiantDto(id);
     }
 
     @PutMapping("/update")
